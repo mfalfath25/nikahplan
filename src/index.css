@@ -1,0 +1,566 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --ground-light: #f2f4f7;
+  --surface-light: #ffffff;
+  --raised-light: #f7f8fa;
+  --active-light: #e8ecf1;
+  --border-light: #e2e6ec;
+  --rule-light: #eef1f5;
+  --control-light: #cbd2dc;
+  --text-light: #0c0e12;
+  --muted-light: #525866;
+  --faint-light: #616876;
+  --primary-bg-light: #14171d;
+  --primary-ink-light: #ffffff;
+  --data-primary-light: #1d5fbf;
+  --data-secondary-light: #737b8c;
+  --positive-light: #1f7a4c;
+  --pill-pos-bg-light: #dcfce7;
+  --pill-pos-ink-light: #14532d;
+  --negative-light: #c4242a;
+  --pill-neg-bg-light: #fee2e2;
+  --pill-neg-ink-light: #7f1d1d;
+  --warning-light: #9a5404;
+  --pill-warn-bg-light: #fef3c7;
+  --pill-warn-ink-light: #78350f;
+  --warn-border-light: #fcd34d;
+  --pill-neu-bg-light: #e9edf2;
+  --pill-neu-ink-light: #374151;
+  --grid-light: #e5e8ee;
+
+  --ground-dark: #0a0a0c;
+  --surface-dark: #131417;
+  --raised-dark: #1c1e24;
+  --active-dark: #23262e;
+  --border-dark: #252830;
+  --rule-dark: #1e2027;
+  --control-dark: #3a3f4b;
+  --text-dark: #f5f6f8;
+  --muted-dark: #b0b5c0;
+  --faint-dark: #8f96a3;
+  --primary-bg-dark: #f5f6f8;
+  --primary-ink-dark: #0a0a0c;
+  --data-primary-dark: #60a5fa;
+  --data-secondary-dark: #8c95a6;
+  --positive-dark: #3fc07a;
+  --pill-pos-bg-dark: #142b1f;
+  --pill-pos-ink-dark: #4ade80;
+  --negative-dark: #f87171;
+  --pill-neg-bg-dark: #2e1619;
+  --pill-neg-ink-dark: #fca5a5;
+  --warning-dark: #fbbf24;
+  --pill-warn-bg-dark: #2d2310;
+  --pill-warn-ink-dark: #fcd34d;
+  --warn-border-dark: #854d0e;
+  --pill-neu-bg-dark: #23262e;
+  --pill-neu-ink-dark: #d1d5db;
+  --grid-dark: #252830;
+
+  --ground: var(--ground-light);
+  --surface: var(--surface-light);
+  --raised: var(--raised-light);
+  --active: var(--active-light);
+  --border: var(--border-light);
+  --rule: var(--rule-light);
+  --control: var(--control-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --faint: var(--faint-light);
+  --primary-bg: var(--primary-bg-light);
+  --primary-ink: var(--primary-ink-light);
+  --data-primary: var(--data-primary-light);
+  --data-secondary: var(--data-secondary-light);
+  --positive: var(--positive-light);
+  --pill-pos-bg: var(--pill-pos-bg-light);
+  --pill-pos-ink: var(--pill-pos-ink-light);
+  --negative: var(--negative-light);
+  --pill-neg-bg: var(--pill-neg-bg-light);
+  --pill-neg-ink: var(--pill-neg-ink-light);
+  --warning: var(--warning-light);
+  --pill-warn-bg: var(--pill-warn-bg-light);
+  --pill-warn-ink: var(--pill-warn-ink-light);
+  --warn-border: var(--warn-border-light);
+  --pill-neu-bg: var(--pill-neu-bg-light);
+  --pill-neu-ink: var(--pill-neu-ink-light);
+  --grid: var(--grid-light);
+
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-chip: 4px;
+  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: var(--ground-dark);
+    --surface: var(--surface-dark);
+    --raised: var(--raised-dark);
+    --active: var(--active-dark);
+    --border: var(--border-dark);
+    --rule: var(--rule-dark);
+    --control: var(--control-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --faint: var(--faint-dark);
+    --primary-bg: var(--primary-bg-dark);
+    --primary-ink: var(--primary-ink-dark);
+    --data-primary: var(--data-primary-dark);
+    --data-secondary: var(--data-secondary-dark);
+    --positive: var(--positive-dark);
+    --pill-pos-bg: var(--pill-pos-bg-dark);
+    --pill-pos-ink: var(--pill-pos-ink-dark);
+    --negative: var(--negative-dark);
+    --pill-neg-bg: var(--pill-neg-bg-dark);
+    --pill-neg-ink: var(--pill-neg-ink-dark);
+    --warning: var(--warning-dark);
+    --pill-warn-bg: var(--pill-warn-bg-dark);
+    --pill-warn-ink: var(--pill-warn-ink-dark);
+    --warn-border: var(--warn-border-dark);
+    --pill-neu-bg: var(--pill-neu-bg-dark);
+    --pill-neu-ink: var(--pill-neu-ink-dark);
+    --grid: var(--grid-dark);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: var(--ground-dark);
+  --surface: var(--surface-dark);
+  --raised: var(--raised-dark);
+  --active: var(--active-dark);
+  --border: var(--border-dark);
+  --rule: var(--rule-dark);
+  --control: var(--control-dark);
+  --text: var(--text-dark);
+  --muted: var(--muted-dark);
+  --faint: var(--faint-dark);
+  --primary-bg: var(--primary-bg-dark);
+  --primary-ink: var(--primary-ink-dark);
+  --data-primary: var(--data-primary-dark);
+  --data-secondary: var(--data-secondary-dark);
+  --positive: var(--positive-dark);
+  --pill-pos-bg: var(--pill-pos-bg-dark);
+  --pill-pos-ink: var(--pill-pos-ink-dark);
+  --negative: var(--negative-dark);
+  --pill-neg-bg: var(--pill-neg-bg-dark);
+  --pill-neg-ink: var(--pill-neg-ink-dark);
+  --warning: var(--warning-dark);
+  --pill-warn-bg: var(--pill-warn-bg-dark);
+  --pill-warn-ink: var(--pill-warn-ink-dark);
+  --warn-border: var(--warn-border-dark);
+  --pill-neu-bg: var(--pill-neu-bg-dark);
+  --pill-neu-ink: var(--pill-neu-ink-dark);
+  --grid: var(--grid-dark);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: var(--ground-light);
+  --surface: var(--surface-light);
+  --raised: var(--raised-light);
+  --active: var(--active-light);
+  --border: var(--border-light);
+  --rule: var(--rule-light);
+  --control: var(--control-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --faint: var(--faint-light);
+  --primary-bg: var(--primary-bg-light);
+  --primary-ink: var(--primary-ink-light);
+  --data-primary: var(--data-primary-light);
+  --data-secondary: var(--data-secondary-light);
+  --positive: var(--positive-light);
+  --pill-pos-bg: var(--pill-pos-bg-light);
+  --pill-pos-ink: var(--pill-pos-ink-light);
+  --negative: var(--negative-light);
+  --pill-neg-bg: var(--pill-neg-bg-light);
+  --pill-neg-ink: var(--pill-neg-ink-light);
+  --warning: var(--warning-light);
+  --pill-warn-bg: var(--pill-warn-bg-light);
+  --pill-warn-ink: var(--pill-warn-ink-light);
+  --warn-border: var(--warn-border-light);
+  --pill-neu-bg: var(--pill-neu-bg-light);
+  --pill-neu-ink: var(--pill-neu-ink-light);
+  --grid: var(--grid-light);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --ground: light-dark(var(--ground-light), var(--ground-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --raised: light-dark(var(--raised-light), var(--raised-dark));
+    --active: light-dark(var(--active-light), var(--active-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --rule: light-dark(var(--rule-light), var(--rule-dark));
+    --control: light-dark(var(--control-light), var(--control-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --faint: light-dark(var(--faint-light), var(--faint-dark));
+    --primary-bg: light-dark(var(--primary-bg-light), var(--primary-bg-dark));
+    --primary-ink: light-dark(var(--primary-ink-light), var(--primary-ink-dark));
+    --data-primary: light-dark(var(--data-primary-light), var(--data-primary-dark));
+    --data-secondary: light-dark(var(--data-secondary-light), var(--data-secondary-dark));
+    --positive: light-dark(var(--positive-light), var(--positive-dark));
+    --pill-pos-bg: light-dark(var(--pill-pos-bg-light), var(--pill-pos-bg-dark));
+    --pill-pos-ink: light-dark(var(--pill-pos-ink-light), var(--pill-pos-ink-dark));
+    --negative: light-dark(var(--negative-light), var(--negative-dark));
+    --pill-neg-bg: light-dark(var(--pill-neg-bg-light), var(--pill-neg-bg-dark));
+    --pill-neg-ink: light-dark(var(--pill-neg-ink-light), var(--pill-neg-ink-dark));
+    --warning: light-dark(var(--warning-light), var(--warning-dark));
+    --pill-warn-bg: light-dark(var(--pill-warn-bg-light), var(--pill-warn-bg-dark));
+    --pill-warn-ink: light-dark(var(--pill-warn-ink-light), var(--pill-warn-ink-dark));
+    --warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
+    --pill-neu-bg: light-dark(var(--pill-neu-bg-light), var(--pill-neu-bg-dark));
+    --pill-neu-ink: light-dark(var(--pill-neu-ink-light), var(--pill-neu-ink-dark));
+    --grid: light-dark(var(--grid-light), var(--grid-dark));
+  }
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--ground);
+  color: var(--text);
+  accent-color: var(--data-primary);
+  scrollbar-color: var(--control) transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ground);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Native surface primitives */
+@layer components {
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.well {
+  background: var(--raised);
+  border-radius: var(--radius-control);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--data-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--primary-bg);
+  color: var(--primary-ink);
+  border: 1px solid var(--primary-bg);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control);
+}
+
+.btn-secondary:hover {
+  background: var(--raised);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--active);
+  color: var(--text);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--negative);
+  border: 1px solid var(--negative);
+}
+
+.btn-danger:hover {
+  background: var(--pill-neg-bg);
+}
+
+.btn-sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.field {
+  height: 36px;
+  padding: 0 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.field::placeholder {
+  color: var(--faint);
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--data-primary);
+  outline-offset: -1px;
+  border-color: var(--data-primary);
+}
+}
+
+input[type="range"].ledger-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"].ledger-range:focus-visible {
+  outline: 2px solid var(--data-primary);
+  outline-offset: 4px;
+}
+
+input[type="range"].ledger-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--primary-bg);
+  border: 2px solid var(--surface);
+}
+
+input[type="range"].ledger-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--primary-bg);
+  border: 2px solid var(--surface);
+}
+
+/* Native modal dialog containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 0;
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: auto;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.24);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(0 0 0 / 0.45);
+}
+
+/* Native hint popover / toggletip */
+.formula-popover {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control);
+  border-radius: var(--radius-control);
+  padding: 10px 12px;
+  max-width: 280px;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.16);
+}
+
+@supports (position-area: block-start) {
+  .formula-popover {
+    inset: auto;
+    margin: 0 0 6px 0;
+    position-area: block-start span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Data tables */
+.table-scroll {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ledger-table thead th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px;
+  white-space: nowrap;
+  background: var(--surface);
+}
+
+.ledger-table thead th:has(> button) {
+  padding: 0;
+}
+
+.ledger-table thead th.num {
+  text-align: right;
+}
+
+.ledger-table tbody td,
+.ledger-table tbody th {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+  font-weight: 400;
+  text-align: left;
+}
+
+.ledger-table tbody tr:last-child td,
+.ledger-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.ledger-table tbody td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledger-table tfoot td,
+.ledger-table tfoot th {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 13px;
+  background: var(--raised);
+}
+
+.ledger-table tfoot td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sort-btn:hover {
+  color: var(--text);
+}
+
+.sort-btn:focus-visible {
+  outline: 2px solid var(--data-primary);
+  outline-offset: -2px;
+}
+
+.sort-btn.num {
+  justify-content: flex-end;
+}
+
+/* Recharts dark/light polish */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+
+.recharts-cartesian-grid line {
+  stroke: var(--grid);
+}
+
+#recharts_measurement_span {
+  left: -9999px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
